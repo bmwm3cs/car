@@ -4,8 +4,19 @@ import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Vote } from "./tally";
 
-const SUPABASE_URL = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SUPABASE_URL = projectOrigin(process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL);
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+// supabase-js appends /rest/v1 itself, so a pasted "RESTful endpoint" URL must be cut back to the origin.
+function projectOrigin(raw: string | undefined) {
+  const value = raw?.trim();
+  if (!value) return undefined;
+  try {
+    return new URL(value.includes("://") ? value : `https://${value}`).origin;
+  } catch {
+    return value;
+  }
+}
 
 let client: SupabaseClient | null = null;
 function supabase() {
