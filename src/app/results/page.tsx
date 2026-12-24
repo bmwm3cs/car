@@ -14,7 +14,7 @@ export default function ResultsPage() {
   const { state, error, refresh } = useTripState(name, { reveal: peek, pollMs: 8000 });
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-gradient-to-b from-moss-900 via-moss-700 to-moss-300 px-5 pt-8 pb-12 text-white sm:min-h-[calc(100dvh-4rem)]">
+    <main className="relative min-h-dvh overflow-hidden bg-gradient-to-b from-[#111111] via-[#2a2a2a] to-[#6b6b6b] px-5 pt-8 pb-12 text-white sm:min-h-[calc(100dvh-4rem)]">
       <div className="flex items-center justify-between">
         <Link href="/" aria-label="Back" className="grid size-12 place-items-center rounded-full bg-white/15">
           <ArrowLeft size={20} />
@@ -148,7 +148,7 @@ function Winner({ results, provisional }: { results: CarResult[]; provisional: b
             {top.car.horsepower} hp · {mileageLabel(top.car)} · {top.count} vote{top.count === 1 ? "" : "s"}
           </p>
         </div>
-        <span className="absolute -bottom-6 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border-4 border-moss-500 bg-ink">
+        <span className="absolute -bottom-6 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border-4 border-[#3a3a3a] bg-ink">
           <Trophy size={18} />
         </span>
       </div>
