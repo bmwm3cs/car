@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import { NameFromLink } from "@/components/NameFromLink";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${manrope.variable} antialiased`}>
       <body className="min-h-dvh sm:py-8">
         <div className="screen relative mx-auto min-h-dvh w-full max-w-[440px] overflow-hidden sm:min-h-[calc(100dvh-4rem)] sm:rounded-[44px] sm:shadow-2xl">
+          <NameFromLink />
           {children}
         </div>
       </body>

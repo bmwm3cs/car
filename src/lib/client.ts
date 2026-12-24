@@ -30,6 +30,19 @@ export function useVoterName() {
   return [name, setName] as const;
 }
 
+/** Lets each friend get a personal link like `/?me=Ali` that remembers who they are. */
+export function useNameFromLink() {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const me = url.searchParams.get("me")?.trim();
+    if (!me) return;
+    localStorage.setItem(NAME_KEY, me.slice(0, 30));
+    window.dispatchEvent(new Event(NAME_EVENT));
+    url.searchParams.delete("me");
+    window.history.replaceState(null, "", url);
+  }, []);
+}
+
 export function useTripState(voter: string | null, opts: { reveal?: boolean; pollMs?: number } = {}) {
   const [state, setState] = useState<TripState | null>(null);
   const [error, setError] = useState<string | null>(null);

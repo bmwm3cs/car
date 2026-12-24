@@ -24,7 +24,7 @@ Without Supabase keys, votes are stored in `.data/votes.json`.
 2. Push this repo to GitHub and import it at [vercel.com/new](https://vercel.com/new).
 3. In Vercel → Project → Settings → Environment Variables, add:
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API)
-   - `TRIP_FRIENDS` – e.g. `Ali,Omar,Sara,Lina`
+   - `TRIP_FRIENDS` – e.g. `Ali,Omar,Sara`
    - `ADMIN_KEY` – any secret, used to reset votes
 4. Deploy and share the link in the group chat.
 

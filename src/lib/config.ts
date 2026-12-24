@@ -12,5 +12,5 @@ export function expectedVoters(): number {
   const friends = tripFriends();
   if (friends) return friends.length;
   const n = Number(process.env.EXPECTED_VOTERS);
-  return Number.isInteger(n) && n > 0 ? n : 4;
+  return Number.isInteger(n) && n > 0 ? n : 3;
 }
