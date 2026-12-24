@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Almaty Ride — car vote
 
-## Getting Started
+A small Next.js app for picking our rental car for the Almaty trip (8–16 January).
+Every friend rates each of the 5 cars from 1 to 5 stars; once everyone has rated all
+cars, the results page reveals the winner (highest average rating, ties go to the
+cheaper car).
 
-First, run the development server:
+## Run locally
+
+Requires Node 20+.
 
 ```bash
+npm install
+cp .env.example .env.local   # edit TRIP_FRIENDS; Supabase keys are optional locally
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase keys, votes are stored in `.data/votes.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy (Vercel + Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free project at [supabase.com](https://supabase.com), open the **SQL editor**
+   and run [`supabase/schema.sql`](supabase/schema.sql).
+2. Push this repo to GitHub and import it at [vercel.com/new](https://vercel.com/new).
+3. In Vercel → Project → Settings → Environment Variables, add:
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API)
+   - `TRIP_FRIENDS` – e.g. `Ali,Omar,Sara,Lina`
+   - `ADMIN_KEY` – any secret, used to reset votes
+4. Deploy and share the link in the group chat.
 
-## Learn More
+To wipe all votes:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+curl -X POST https://your-app.vercel.app/api/reset -H "Content-Type: application/json" -d '{"key":"<ADMIN_KEY>"}'
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing cars
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All car data lives in [`src/lib/cars.ts`](src/lib/cars.ts); photos are in `public/cars/`.
